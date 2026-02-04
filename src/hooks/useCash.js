@@ -17,7 +17,7 @@ const useCash = () => {
         axios.get(baseUrl)
       ]);
 
-      setTotalCash(totalResponse.data?.total || 0);
+      setTotalCash(totalResponse.data?.totalCash || 0);
       setCashEntries(entriesResponse.data || []);
       setLoading(false);
     } catch (err) {

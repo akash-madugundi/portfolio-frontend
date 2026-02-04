@@ -59,7 +59,7 @@ const BondsSection = () => {
             {bonds.map((bond, idx) => {
               const principal = bond.principal || 0;
               const rate = bond.interestRate || 0;
-              const currentValue = principal + (principal * (rate / 100));
+              const currentValue = bond.interestRate || 0;
 
               return (
                 <motion.tr
@@ -67,7 +67,7 @@ const BondsSection = () => {
                   whileHover={{ backgroundColor: 'rgba(30, 41, 59, 0.5)' }}
                   className="transition-colors hover:bg-slate-800/50"
                 >
-                  <td className="py-5 px-6 font-semibold text-violet-200">{bond.name || 'Unnamed Bond'}</td>
+                  <td className="py-5 px-6 font-semibold text-violet-200">{bond.bondName || 'Unnamed Bond'}</td>
                   <td className="py-5 px-6 text-right text-slate-300 font-mono">
                     ${principal.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                   </td>

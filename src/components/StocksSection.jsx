@@ -28,9 +28,18 @@ const StocksSection = () => {
   if (loading) return <div className="glass-card rounded-2xl p-6 h-64 animate-pulse" />;
   if (error) return <div className="glass-card rounded-2xl p-6 border-red-500/30 text-red-400">Error: {error}</div>;
 
-  const totalProfit = stocksProfit?.totalProfit || 0;
-  const totalInvested = stocks.reduce((sum, stock) => sum + (stock.buyPrice || 0) * (stock.quantity || 0), 0);
-  const totalReturn = totalInvested > 0 ? (totalProfit / totalInvested) * 100 : 0;
+  const totalProfit = stocks.reduce(
+    (sum, stock) => sum + (stock.profitLoss || 0),
+    0
+  );
+
+  const totalInvested = stocks.reduce(
+    (sum, stock) => sum + (stock.investedAmount || 0),
+    0
+  );
+
+  const totalReturn =
+    totalInvested > 0 ? (totalProfit / totalInvested) * 100 : 0;
 
   return (
     <motion.div
